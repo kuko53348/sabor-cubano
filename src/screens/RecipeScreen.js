@@ -14,8 +14,10 @@ const IngredientRow = ({ text, recipeId, index }) => {
         width: '100%',
         gap: 12,
         alignItems: 'flex-start',
-        paddingTop: 8,
-        paddingBottom: 8,
+        // The rows already breathe with the card's padding: 4 top and bottom
+        // keeps a tap target of 28 while halving the air between lines.
+        paddingTop: 4,
+        paddingBottom: 4,
         cursor: 'pointer',
         onPress: () => setDone(!checked),
         children: [

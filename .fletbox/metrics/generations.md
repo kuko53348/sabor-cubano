@@ -82,3 +82,5 @@ findings back.
 | 2026-12-19T18:56:13.819Z | sabor-cubano | ✓ | — | — |
 | 2026-12-19T18:57:00.034Z | sabor-cubano | ✓ | — | — |
 | 2026-12-19T18:59:50.876Z | sabor-cubano | ✓ | — | — |
+| 2026-12-19T19:01:45.150Z | sabor-cubano | ✓ | — | — |
+| 2026-12-19T19:01:55.326Z | sabor-cubano | ✓ | — | — |
