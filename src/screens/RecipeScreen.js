@@ -36,22 +36,16 @@ const IngredientRow = ({ text, recipeId, index }) => {
     });
 };
 
+// The number labels the step instead of sitting beside it: a badge in a Row
+// steals a column from every line, and the paragraph ends up narrow and ragged.
+// Above the text, the number costs one short line and the step reads full width.
 const StepRow = ({ text, index }) =>
-    Row({
+    Column({
         width: '100%',
-        gap: 12,
-        alignItems: 'flex-start',
+        gap: 4,
         children: [
-            Container({
-                width: 28,
-                height: 28,
-                borderRadius: 999,
-                bgColor: colors.primaryBg,
-                alignItems: 'center',
-                justifyContent: 'center',
-                children: [Text({ text: String(index + 1), size: 12, weight: '600', color: colors.primary })]
-            }),
-            Text({ text, size: 14, color: colors.text, lineHeight: 1.5, flex: 1 })
+            Text({ text: 'PASO ' + (index + 1), size: 12, weight: '600', letterSpacing: 1.2, color: colors.primary }),
+            Text({ text, size: 14, color: colors.text, lineHeight: 1.5 })
         ]
     });
 

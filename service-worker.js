@@ -1,5 +1,7 @@
 // service-worker.js - PWA offline support
-const CACHE_NAME = 'fletbox-v2';
+// Bumped whenever the app ships new static assets: a new name makes the
+// activate handler drop the old cache instead of serving last release's photos.
+const CACHE_NAME = 'fletbox-v3';
 // Deployment prefix: a worker's own URL always sits at the app root, so this
 // is '/' at the host root and '/repo-name/' on a GitHub Pages project site.
 // Hard-coded '/' entries would miss every file under a subpath.
@@ -80,7 +82,18 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(CACHE_NAME);
       if (isStatic) {
         const hit = await cache.match(req);
-        if (hit) return hit;
+        if (hit) {
+          // Stale-while-revalidate: this load gets the copy we had, and the
+          // next one gets whatever the release brought. A plain cache-first
+          // kept last version's photos forever, because nothing bumps the
+          // cache name between releases.
+          event.waitUntil(
+            fetch(req, { cache: 'no-store' })
+              .then((fresh) => fresh.ok && cache.put(req, fresh.clone()))
+              .catch (() => {})
+          );
+          return hit;
+        }
       }
 
       // A page load that neither the host nor the cache can answer must still

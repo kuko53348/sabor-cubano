@@ -10,7 +10,7 @@ const Stat = ({ icon, value, label }) =>
         gap: 8,
         alignItems: 'center',
         children: [
-            Icon({ name: icon, size: 16, color: colors.primary }),
+            Icon({ name: icon, size: 16, color: colors.terrace }),
             Text({ text: value, size: 14, weight: '600', color: colors.text }),
             Text({ text: label, size: 12, color: colors.textSecondary })
         ]
@@ -64,7 +64,20 @@ export const RootScreen = () => {
                                 gap: 4,
                                 children: [
                                     Text({ text: 'Sabor Cubano', size: 18, weight: '700', color: colors.text }),
-                                    Text({ text: 'COCINA CUBANA', size: 12, letterSpacing: 1.4, color: colors.primary })
+                                    // The wall yellow carries dark words, never light
+                                    // ones: as a pill it can be the same yellow as
+                                    // the button and stay readable in both themes.
+                                    Container({
+                                        width: 'auto',
+                                        alignSelf: 'flex-start',
+                                        paddingTop: 4,
+                                        paddingBottom: 4,
+                                        paddingLeft: 8,
+                                        paddingRight: 8,
+                                        borderRadius: 999,
+                                        bgColor: colors.terrace,
+                                        children: [Text({ text: 'COCINA CUBANA', size: 12, weight: '600', letterSpacing: 1.2, color: colors.onTerrace })]
+                                    })
                                 ]
                             })
                         ]

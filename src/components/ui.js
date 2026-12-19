@@ -2,7 +2,7 @@
 // The pieces every screen shares: the page frame, a section title, the category
 // chip, the recipe card and the empty state. One definition each, so the app
 // cannot drift from itself screen by screen.
-import { Container, Column, Row, Text, Icon, Chip, Card, Image, Button, colors, goTo, useState, atLeast, onBreakpointChange, truncate } from 'flet-box';
+import { Container, Column, Row, Text, Icon, Chip, Card, Image, Button, colors, goTo, useState, atLeast, onBreakpointChange } from 'flet-box';
 
 // One breakpoint subscription at module scope: the answer survives re-renders
 // and no component adds a listener per render.
@@ -94,7 +94,8 @@ export const RecipeCard = ({ recipe, compact = false }) =>
                 gap: 4,
                 padding: 12,
                 children: [
-                    Text({ text: truncate(recipe.title, 46), size: compact ? 13 : 14, weight: '600', color: colors.text, lineHeight: 1.25 }),
+                    // The shelf first, the name second: a title can run three
+                    // lines, and the category was the line that got pushed out.
                     Row({
                         gap: 8,
                         alignItems: 'center',
@@ -102,6 +103,19 @@ export const RecipeCard = ({ recipe, compact = false }) =>
                             Container({ width: 6, height: 6, borderRadius: 999, bgColor: colors.primary }),
                             Text({ text: recipe.category, size: 12, color: colors.textSecondary })
                         ]
+                    }),
+                    // Two lines at most: the grid rows stay even instead of
+                    // growing with the longest name in the list.
+                    Text({
+                        text: recipe.title,
+                        size: compact ? 13 : 14,
+                        weight: '600',
+                        color: colors.text,
+                        lineHeight: 1.25,
+                        lineClamp: 2,
+                        display: '-webkit-box',
+                        webkitBoxOrient: 'vertical',
+                        overflow: 'hidden'
                     })
                 ]
             })

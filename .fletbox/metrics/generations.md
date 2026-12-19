@@ -77,3 +77,8 @@ findings back.
 | 2026-12-19T18:37:12.274Z | sabor-cubano | ✗ | ui | LOW_CONTRAST |
 | 2026-12-19T18:37:34.925Z | sabor-cubano | ✓ | — | — |
 | 2026-12-19T18:43:39.195Z | sabor-cubano | ✓ | — | — |
+| 2026-12-19T18:55:57.392Z | sabor-cubano | ✗ | format, ui | FORMAT_NEEDED, OFF_SCALE_SPACING |
+| 2026-12-19T18:56:03.950Z | sabor-cubano | ✗ | format, ui | FORMAT_NEEDED, OFF_SCALE_SPACING |
+| 2026-12-19T18:56:13.819Z | sabor-cubano | ✓ | — | — |
+| 2026-12-19T18:57:00.034Z | sabor-cubano | ✓ | — | — |
+| 2026-12-19T18:59:50.876Z | sabor-cubano | ✓ | — | — |
