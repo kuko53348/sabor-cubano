@@ -3,6 +3,8 @@
 Cocina cubana, receta a receta. Una app offline con 276 recetas cubanas,
 fotos, ingredientes y pasos, para cocinar sin internet.
 
+Repo: https://github.com/kuko53348/sabor-cubano
+
 Hecha con [FletBox](https://github.com/kuko53348/flet-box): JavaScript
 vanilla, sin build step que aprender y sin dependencias en tiempo de
 ejecución.
