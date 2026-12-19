@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">sabor-cubano</string>
+    <string name="title_activity_main">sabor-cubano</string>
+    <string name="package_name">com.fletbox.sabor.cubano</string>
+    <string name="custom_url_scheme">com.fletbox.sabor.cubano</string>
+</resources>

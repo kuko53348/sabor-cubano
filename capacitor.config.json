@@ -1,0 +1,13 @@
+{
+  "appId": "com.fletbox.sabor.cubano",
+  "appName": "sabor-cubano",
+  "webDir": "www",
+  "backgroundColor": "#18181b",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}
